@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Station — Gasoil, Lavage Auto & Restaurant</title>
+  <!-- Tailwind CSS CDN for rapid responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk (display), Plus Jakarta Sans (body), JetBrains Mono (prices/specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0e13',
+            surface: '#121720',
+            surface2: '#181f2b',
+            amberforge: '#f59e0b',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom automotive-editorial styling & tactile polish */
+    :root {
+      --bg: #0b0e13;
+      --panel: #121720;
+      --accent: #f59e0b;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle radial ambient glow + grid overlay */
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 75% 20%, rgba(245, 158, 11, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.08), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    .glass-panel {
+      background: rgba(18, 23, 32, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0e13; }
+    ::-webkit-scrollbar-thumb { background: #263042; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+    /* Ticker marquee animation */
+    @keyframes tickerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .live-dot { animation: tickerPulse 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast / Message Banner (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden">
+    <div class="glass-panel border-amber-500/40 text-slate-100 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+      <span id="toastText">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 22h12" />
+            <path d="M4 9h10v13H4z" />
+            <path d="M14 13h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3" />
+            <path d="M7 13h4" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-lg tracking-tight leading-none text-white" data-bind="name">Atlas Station</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5" data-bind="tagline">Fuel · Lavage · Kitchen</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+        <a href="#lavage" class="hover:text-amber-400 transition-colors">Lavage</a>
+        <a href="#restaurant" class="hover:text-amber-400 transition-colors">Restaurant Menu</a>
+        <a href="#contact" class="hover:text-amber-400 transition-colors">Info &amp; Contact</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <div id="openStatusBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+          <span>OPEN 24/7</span>
+        </div>
+
+        <button onclick="openConfigModal()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition flex items-center gap-1.5" title="Edit station info & export SITE_CONFIG">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span class="hidden lg:inline">Edit Info</span>
+        </button>
+
+        <button onclick="openTrayDrawer()" class="relative px-3.5 py-2 rounded-xl text-xs font-semibold border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 transition flex items-center gap-1.5">
+          <span>Tray</span>
+          <span id="trayCountBadge" class="px-1.5 py-0.5 rounded-md bg-amber-400 text-slate-950 font-mono font-bold text-[11px]">0</span>
+        </button>
+
+        <a href="#lavage" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition">
+          Reserve Lavage
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-grid relative border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-mono">
+            <span>HIGHWAY DESTINATION</span>
+            <span class="text-amber-500/60">•</span>
+            <span data-bind="cityLabel">Kenitra, Morocco</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05]">
+            Precision <span class="text-amber-400">Gasoil</span>, Mirror Lavage &amp; Fire-Grilled Dining.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed" data-bind="heroDescription">
+            Refuel with filtered high-flow Gasoil 50, restore your vehicle with eco-foam detailing, and dine on freshly prepared tagines, burgers, and specialty coffee—all in one stop.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#restaurant" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-xl shadow-amber-500/25 transition flex items-center gap-2">
+              <span>Explore Menu</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#lavage" class="px-6 py-3.5 rounded-2xl glass-panel hover:border-amber-400/50 text-white font-semibold text-sm transition">
+              Book Lavage
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl">
+            <div class="glass-panel rounded-2xl p-3.5">
+              <div class="font-display font-bold text-white text-sm">24/7 Open</div>
+              <div class="text-xs text-slate-400 mt-0.5">Pumps &amp; Security</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-3.5">
+              <div class="font-display font-bold text-white text-sm">Eco Water Lavage</div>
+              <div class="text-xs text-slate-400 mt-0.5">Recycled pH Foam</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-3.5">
+              <div class="font-display font-bold text-white text-sm">Fresh Kitchen</div>
+              <div class="text-xs text-slate-400 mt-0.5">Pre-Order Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Fuel Price Ticker Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-amber-400">Live Pump Board</div>
+                <h2 class="font-display text-xl font-bold text-white mt-0.5">Fuel &amp; Charging Rates</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+                LIVE
+              </span>
+            </div>
+
+            <div id="fuelTickerList" class="space-y-3"></div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+              <span>Currency: <strong id="currencyLabel" class="text-slate-200">MAD</strong></span>
+              <span id="fuelUpdatedLabel">Updated today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services Section -->
+  <section id="services" class="py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-amber-400">Infrastructure</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Core Station Services</h2>
+        </div>
+        <p class="text-slate-400 max-w-md text-sm">
+          Engineered for passenger vehicles, long-haul fleets, and EV travelers with transparent pricing and rapid turnaround.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Gasoil & Fuel -->
+        <article class="reveal glass-panel rounded-3xl p-7 hover:border-amber-400/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 22h12" /><path d="M4 9h10v13H4z" /><path d="M14 13h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">Gasoil &amp; High-Flow Fuel</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            Multi-stage micron filtration, additive-treated Gasoil 50 &amp; Super, dedicated heavy-truck lanes, and monthly fleet invoicing.
+          </p>
+          <ul class="mt-5 space-y-2 text-xs font-mono text-slate-300">
+            <li>• High-flow satellite pumps (up to 120 L/min)</li>
+            <li>• Fleet card &amp; QR receipt support</li>
+            <li>• Water-trap &amp; cetane quality checks</li>
+          </ul>
+        </article>
+
+        <!-- Lavage Auto -->
+        <article class="reveal glass-panel rounded-3xl p-7 hover:border-amber-400/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v18" /><path d="M5 8c2.5-2 4.5-2 7 0s4.5 2 7 0" /><path d="M5 16c2.5-2 4.5-2 7 0s4.5 2 7 0" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">Lavage Auto &amp; Detailing</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            Touchless snow-foam pre-wash, microfiber hand finish, interior steam sanitation, and underbody chassis degreasing.
+          </p>
+          <ul class="mt-5 space-y-2 text-xs font-mono text-slate-300">
+            <li>• Express Exterior, Ceramic Foam &amp; Chassis</li>
+            <li>• Closed-loop water recycling system</li>
+            <li>• 15–45 min guaranteed bays</li>
+          </ul>
+        </article>
+
+        <!-- EV Fast Charging -->
+        <article class="reveal glass-panel rounded-3xl p-7 hover:border-amber-400/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-5 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">DC Fast Charging</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+            CCS2 &amp; Type 2 bays up to 180 kW so you can top up from 20% to 80% while enjoying lunch on the terrace.
+          </p>
+          <ul class="mt-5 space-y-2 text-xs font-mono text-slate-300">
+            <li>• 4× Ultra-Fast DC stalls + AC wallboxes</li>
+            <li>• Shaded lounge &amp; fiber Wi-Fi</li>
+            <li>• Instant contactless session start</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Lavage Booking & Price Estimator -->
+  <section id="lavage" class="py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal mb-10">
+        <div class="text-xs font-mono uppercase tracking-widest text-amber-400">Car Wash Bay</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Lavage Booking &amp; Price Estimator</h2>
+        <p class="text-slate-400 text-sm mt-2 max-w-2xl">
+          Select your vehicle category, wash package, and arrival slot to calculate an instant estimate and reserve your lane.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Estimator Controls -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Step 1: Vehicle Type -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">1. Vehicle Type</label>
+            <div id="vehicleOptions" class="grid sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Step 2: Package -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">2. Lavage Package</label>
+            <div id="packageOptions" class="grid sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Step 3: Time Slot & Plate -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lavageSlot" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">3. Time Slot</label>
+              <select id="lavageSlot" class="w-full rounded-xl bg-surface2 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></select>
+            </div>
+            <div>
+              <label for="lavagePlate" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">License Plate (Optional)</label>
+              <input id="lavagePlate" type="text" placeholder="e.g. 48219-A-14" class="w-full rounded-xl bg-surface2 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <button onclick="confirmLavageBooking()" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/20 transition">
+            Confirm Lavage Reservation
+          </button>
+        </div>
+
+        <!-- Live Summary Card -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">Booking Summary</h3>
+            <span id="lavageDuration" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-slate-300">~20 min</span>
+          </div>
+
+          <div class="space-y-3 text-sm border-y border-white/10 py-4">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Vehicle</span>
+              <span id="summaryVehicle" class="font-medium text-white">Sedan</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Package</span>
+              <span id="summaryPackage" class="font-medium text-white">Express Exterior</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Slot</span>
+              <span id="summarySlot" class="font-mono text-amber-300">09:00</span>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <span class="text-slate-400 text-sm">Estimated Total</span>
+            <div id="summaryPrice" class="font-display text-3xl font-bold text-amber-400">60 MAD</div>
+          </div>
+
+          <div id="lavageConfirmationBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-4 text-xs text-emerald-200 space-y-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restaurant Section with Filterable Menu -->
+  <section id="restaurant" class="py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-amber-400">Atlas Kitchen</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Restaurant Menu &amp; Pre-Order</h2>
+          <p class="text-slate-400 text-sm mt-2 max-w-xl">
+            Add dishes to your tray for dine-in, terrace service, or pickup while your tank and wash finish.
+          </p>
+        </div>
+
+        <!-- Search & Dietary Filter -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative">
+            <input id="menuSearch" type="text" placeholder="Search dishes..." class="w-56 sm:w-64 rounded-xl bg-surface2 border border-white/15 pl-4 pr-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <button id="vegToggleBtn" onclick="toggleVegFilter()" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition">
+            Vegetarian Only: OFF
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="menuCategoryTabs" class="flex flex-wrap gap-2 mb-8"></div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- About, Location & Contact Section -->
+  <section id="contact" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Story, Hours & Map Card -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="reveal glass-panel rounded-3xl p-7 space-y-4">
+            <div class="text-xs font-mono uppercase tracking-widest text-amber-400">About &amp; Location</div>
+            <h2 class="font-display text-3xl font-bold text-white">Built for Road Journeys</h2>
+            <p class="text-slate-300 text-sm leading-relaxed" data-bind="aboutStory">
+              Atlas Station combines calibrated fuel dispensers, eco-conscious vehicle detailing, and a hospitality-driven kitchen so travelers never have to compromise on speed or quality.
+            </p>
+
+            <div class="rounded-2xl bg-surface2 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-mono text-slate-400">ADDRESS</div>
+                <div class="text-sm font-medium text-white" data-bind="address">KM 14 Autoroute A1, Kenitra, Morocco</div>
+                <div class="text-xs font-mono text-amber-300/90 mt-0.5" data-bind="coords">34.2610° N, 6.5802° W</div>
+              </div>
+              <button onclick="copyAddress()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white shrink-0 transition">
+                Copy Address
+              </button>
+            </div>
+
+            <!-- Hours Table -->
+            <div class="pt-2">
+              <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Operating Hours</div>
+              <div id="hoursTable" class="space-y-1.5 text-sm"></div>
+            </div>
+
+            <!-- Direct Contact Links -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a id="phoneLink" href="tel:+212537000000" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">
+                Call Station
+              </a>
+              <a id="whatsappLink" href="https://wa.me/212537000000" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition">
+                WhatsApp Concierge
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fleet & Contact Form -->
+        <div class="lg:col-span-6">
+          <form onsubmit="submitInquiry(event)" class="reveal glass-panel rounded-3xl p-7 space-y-4">
+            <div class="text-xs font-mono uppercase tracking-widest text-amber-400">Direct Inquiry</div>
+            <h3 class="font-display text-2xl font-bold text-white">Fleet Cards, Events &amp; Feedback</h3>
+            <p class="text-slate-400 text-sm">Request corporate Gasoil billing, group meal pre-orders, or partnership details.</p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                <input required type="text" placeholder="Youssef Benali" class="w-full rounded-xl bg-surface2 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-slate-400 mb-1.5">Phone or Email</label>
+                <input required type="text" placeholder="+212 6 00 00 00 00" class="w-full rounded-xl bg-surface2 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">Topic</label>
+              <select class="w-full rounded-xl bg-surface2 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option>Fleet Gasoil Card</option>
+                <option>Lavage Subscription</option>
+                <option>Restaurant Group Order</option>
+                <option>General Question</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+              <textarea required rows="4" placeholder="Tell us about your vehicles, preferred schedule, or order..." class="w-full rounded-xl bg-surface2 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
+              Send Inquiry
+            </button>
+            <div id="inquiryStatus" class="hidden text-xs font-mono text-emerald-300 pt-1"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-12 bg-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-bold text-lg text-white" data-bind="name">Atlas Station</div>
+        <p class="text-xs text-slate-400 mt-1 max-w-xl">
+          Customize all branding, fuel prices, lavage tiers, and menu items inside <code class="text-amber-300">SITE_CONFIG</code> (or use <strong>Edit Info</strong> to export JSON). Deploy on Vercel by dropping <code class="text-slate-200">index.html</code> into a GitHub repo and importing it in Vercel.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+        <a href="#services" class="hover:text-amber-400">Services</a>
+        <a href="#lavage" class="hover:text-amber-400">Lavage</a>
+        <a href="#restaurant" class="hover:text-amber-400">Menu</a>
+        <a id="emailFooterLink" href="mailto:hello@atlasstation.example" class="hover:text-amber-400">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Tray Slide-Over Drawer -->
+  <div id="trayDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeTrayDrawer()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md glass-panel border-l border-white/15 p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Order Tray</h3>
+            <p class="text-xs text-slate-400">Pre-order for pickup or dine-in</p>
+          </div>
+          <button onclick="closeTrayDrawer()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">✕</button>
+        </div>
+
+        <div id="trayItems" class="mt-5 space-y-3 max-h-[52vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="border-t border-white/10 pt-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-400">Subtotal</span>
+          <span id="traySubtotal" class="font-display text-2xl font-bold text-amber-400">0 MAD</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="pickupTime" class="rounded-xl bg-surface2 border border-white/15 px-3 py-2.5 text-xs text-white">
+            <option>Pickup in 15 min</option>
+            <option>Pickup in 30 min</option>
+            <option>Dine-In Terrace</option>
+          </select>
+          <button onclick="submitTrayOrder()" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs py-2.5 transition">
+            Place Pre-Order
+          </button>
+        </div>
+        <div id="trayConfirmation" class="hidden text-xs font-mono text-emerald-300"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Edit Info / Export Config Modal -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeConfigModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative glass-panel border border-white/15 rounded-3xl w-full max-w-2xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-xs font-mono text-amber-400 uppercase">Owner Controls</div>
+          <h3 class="font-display text-2xl font-bold text-white">Edit Station Info &amp; Export Config</h3>
+        </div>
+        <button onclick="closeConfigModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1">Station Name</label>
+          <input id="cfgName" class="w-full rounded-xl bg-surface2 border border-white/15 px-3.5 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1">Currency</label>
+          <input id="cfgCurrency" class="w-full rounded-xl bg-surface2 border border-white/15 px-3.5 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1">Phone</label>
+          <input id="cfgPhone" class="w-full rounded-xl bg-surface2 border border-white/15 px-3.5 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1">Email</label>
+          <input id="cfgEmail" class="w-full rounded-xl bg-surface2 border border-white/15 px-3.5 py-2.5 text-white" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-mono text-slate-400 mb-1">Address</label>
+          <input id="cfgAddress" class="w-full rounded-xl bg-surface2 border border-white/15 px-3.5 py-2.5 text-white" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button onclick="applyConfigEdits()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition">
+          Apply Live Preview
+        </button>
+        <button onclick="copyConfigJson()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition">
+          Copy SITE_CONFIG JSON
+        </button>
+      </div>
+
+      <pre id="configJsonPreview" class="rounded-2xl bg-black/50 border border-white/10 p-4 text-[11px] font-mono text-amber-200 overflow-x-auto"></pre>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * EDITABLE SITE CONFIGURATION
+     * Change station details, fuel prices, lavage tiers, and restaurant menu here.
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      name: 'Atlas Station',
+      tagline: 'Fuel · Lavage · Kitchen',
+      cityLabel: 'Kenitra, Morocco',
+      currency: 'MAD',
+      phone: '+212 5 37 00 00 00',
+      whatsappNumber: '212537000000',
+      email: 'hello@atlasstation.example',
+      address: 'KM 14 Autoroute A1, Kenitra, Morocco',
+      coords: '34.2610° N, 6.5802° W',
+      heroDescription:
+        'Refuel with filtered high-flow Gasoil 50, restore your vehicle with eco-foam detailing, and dine on freshly prepared tagines, burgers, and specialty coffee—all in one stop.',
+      aboutStory:
+        'Atlas Station combines calibrated fuel dispensers, eco-conscious vehicle detailing, and a hospitality-driven kitchen so travelers never have to compromise on speed or quality.',
+      hours: [
+        { label: 'Gasoil & Fuel Pumps', time: '24/7 Open' },
+        { label: 'Lavage Auto Bays', time: '07:00 – 22:30' },
+        { label: 'Atlas Restaurant', time: '06:30 – 23:30' },
+        { label: 'DC Fast Charging', time: '24/7 Open' }
+      ],
+      fuels: [
+        { name: 'Gasoil 50', unit: '/L', price: 11.45, badge: 'High-Flow', accent: 'text-amber-400' },
+        { name: 'Gasoil Super', unit: '/L', price: 12.10, badge: 'Additive+', accent: 'text-amber-300' },
+        { name: 'Sans Plomb', unit: '/L', price: 13.60, badge: '95 RON', accent: 'text-sky-300' },
+        { name: 'EV Fast Charge', unit: '/kWh', price: 3.40, badge: '180 kW', accent: 'text-emerald-300' }
+      ],
+      lavage: {
+        vehicles: [
+          { id: 'sedan', label: 'Sedan', mult: 1.0 },
+          { id: 'suv', label: 'SUV / 4x4', mult: 1.25 },
+          { id: 'van', label: 'Van / Utility', mult: 1.45 }
+        ],
+        packages: [
+          { id: 'express', label: 'Express Exterior', basePrice: 60, minutes: 15, desc: 'Foam pre-wash, rinse & spot-free dry.' },
+          { id: 'ceramic', label: 'Ceramic Foam & Cabin', basePrice: 140, minutes: 35, desc: 'Hydrophobic wax, vacuum & steam interior.' },
+          { id: 'chassis', label: 'Full + Chassis Wash', basePrice: 190, minutes: 45, desc: 'Complete detail + underbody degreasing.' }
+        ],
+        slots: ['09:00', '10:00', '11:30', '13:00', '15:00', '16:30', '18:00']
+      },
+      menu: [
+        {
+          id: 'm1',
+          name: 'Atlas Smash Double',
+          category: 'Grill & Burgers',
+          price: 78,
+          prep: '12 min',
+          veg: false,
+          desc: 'Two seared beef patties, aged cheddar, caramelized onions, smoky station sauce.'
+        },
+        {
+          id: 'm2',
+          name: 'Kefta Tagine Claypot',
+          category: 'Tagines & Mains',
+          price: 85,
+          prep: '18 min',
+          veg: false,
+          desc: 'Spiced meatballs simmered in heirloom tomato reduction with farm egg & khobz.'
+        },
+        {
+          id: 'm3',
+          name: 'Charred Chicken Wrap',
+          category: 'Sandwiches & Wraps',
+          price: 54,
+          prep: '9 min',
+          veg: false,
+          desc: 'Lemon-herb grilled thigh, garlic toum, pickled cabbage, toasted lavash.'
+        },
+        {
+          id: 'm4',
+          name: 'Roasted Veg & Halloumi Bowl',
+          category: 'Tagines & Mains',
+          price: 68,
+          prep: '12 min',
+          veg: true,
+          desc: 'Saffron couscous, grilled halloumi, roasted squash, pomegranate herb dressing.'
+        },
+        {
+          id: 'm5',
+          name: 'Brioche Croissant & Cortado',
+          category: 'Coffee & Bakery',
+          price: 36,
+          prep: '5 min',
+          veg: true,
+          desc: 'Flaky butter pastry paired with double-ristretto specialty espresso.'
+        },
+        {
+          id: 'm6',
+          name: 'Mint Citrus Cooler',
+          category: 'Drinks',
+          price: 28,
+          prep: '4 min',
+          veg: true,
+          desc: 'Freshly pressed lime, garden mint, sparkling mineral water, crushed ice.'
+        }
+      ]
+    };
+
+    // Application state
+    const state = {
+      vehicleId: SITE_CONFIG.lavage.vehicles[0].id,
+      packageId: SITE_CONFIG.lavage.packages[0].id,
+      activeCategory: 'All',
+      searchQuery: '',
+      vegOnly: false,
+      tray: []
+    };
+
+    function fmtPrice(amount) {
+      return `${Number(amount).toFixed(amount % 1 === 0 ? 0 : 2)} ${SITE_CONFIG.currency}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    // Bind text fields from SITE_CONFIG
+    function renderBindings() {
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        const key = el.getAttribute('data-bind');
+        if (SITE_CONFIG[key] !== undefined) el.textContent = SITE_CONFIG[key];
+      });
+      document.title = `${SITE_CONFIG.name} — Gasoil, Lavage Auto & Restaurant`;
+      document.getElementById('currencyLabel').textContent = SITE_CONFIG.currency;
+      document.getElementById('phoneLink').href = `tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`;
+      document.getElementById('whatsappLink').href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+      document.getElementById('emailFooterLink').href = `mailto:${SITE_CONFIG.email}`;
+      document.getElementById('emailFooterLink').textContent = SITE_CONFIG.email;
+    }
+
+    // Render live fuel ticker
+    function renderFuelTicker() {
+      const container = document.getElementById('fuelTickerList');
+      container.innerHTML = SITE_CONFIG.fuels
+        .map(
+          (f) => `
+          <div class="flex items-center justify-between rounded-2xl bg-surface2/90 border border-white/10 px-4 py-3.5">
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 rounded-md bg-white/5 font-mono text-[11px] text-slate-300">${f.badge}</span>
+              <span class="font-semibold text-white text-sm">${f.name}</span>
+            </div>
+            <div class="font-mono font-bold text-base ${f.accent}">
+              ${f.price.toFixed(2)} <span class="text-xs text-slate-400 font-normal">${SITE_CONFIG.currency}${f.unit}</span>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    // Render Lavage Estimator
+    function renderLavageEstimator() {
+      const vContainer = document.getElementById('vehicleOptions');
+      vContainer.innerHTML = SITE_CONFIG.lavage.vehicles
+        .map((v) => {
+          const active = v.id === state.vehicleId;
+          return `
+            <button type="button" onclick="selectVehicle('${v.id}')" class="text-left p-3.5 rounded-2xl border transition ${
+              active ? 'border-amber-400 bg-amber-500/15 text-white' : 'border-white/10 bg-surface2 text-slate-300 hover:border-white/25'
+            }">
+              <div class="font-semibold text-sm">${v.label}</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${Math.round(v.mult * 100)}% rate</div>
+            </button>`;
+        })
+        .join('');
+
+      const pContainer = document.getElementById('packageOptions');
+      pContainer.innerHTML = SITE_CONFIG.lavage.packages
+        .map((p) => {
+          const active = p.id === state.packageId;
+          return `
+            <button type="button" onclick="selectPackage('${p.id}')" class="text-left p-3.5 rounded-2xl border transition ${
+              active ? 'border-amber-400 bg-amber-500/15 text-white' : 'border-white/10 bg-surface2 text-slate-300 hover:border-white/25'
+            }">
+              <div class="font-semibold text-sm">${p.label}</div>
+              <div class="text-[11px] text-slate-400 mt-1 line-clamp-2">${p.desc}</div>
+            </button>`;
+        })
+        .join('');
+
+      const slotSelect = document.getElementById('lavageSlot');
+      if (!slotSelect.options.length) {
+        slotSelect.innerHTML = SITE_CONFIG.lavage.slots.map((s) => `<option value="${s}">${s}</option>`).join('');
+        slotSelect.addEventListener('change', updateLavageSummary);
+      }
+
+      updateLavageSummary();
+    }
+
+    function selectVehicle(id) {
+      state.vehicleId = id;
+      renderLavageEstimator();
+    }
+
+    function selectPackage(id) {
+      state.packageId = id;
+      renderLavageEstimator();
+    }
+
+    function updateLavageSummary() {
+      const vehicle = SITE_CONFIG.lavage.vehicles.find((v) => v.id === state.vehicleId) || SITE_CONFIG.lavage.vehicles[0];
+      const pkg = SITE_CONFIG.lavage.packages.find((p) => p.id === state.packageId) || SITE_CONFIG.lavage.packages[0];
+      const slot = document.getElementById('lavageSlot').value || SITE_CONFIG.lavage.slots[0];
+      const total = Math.round(pkg.basePrice * vehicle.mult);
+
+      document.getElementById('summaryVehicle').textContent = vehicle.label;
+      document.getElementById('summaryPackage').textContent = pkg.label;
+      document.getElementById('summarySlot').textContent = slot;
+      document.getElementById('lavageDuration').textContent = `~${pkg.minutes} min`;
+      document.getElementById('summaryPrice').textContent = fmtPrice(total);
+    }
+
+    function confirmLavageBooking() {
+      const vehicle = SITE_CONFIG.lavage.vehicles.find((v) => v.id === state.vehicleId);
+      const pkg = SITE_CONFIG.lavage.packages.find((p) => p.id === state.packageId);
+      const slot = document.getElementById('lavageSlot').value;
+      const plate = document.getElementById('lavagePlate').value.trim() || 'Not provided';
+      const total = Math.round(pkg.basePrice * vehicle.mult);
+      const ref = `LAV-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const box = document.getElementById('lavageConfirmationBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-mono font-bold">Reservation ${ref} Confirmed</div>
+        <div>${vehicle.label} · ${pkg.label} at ${slot} · Plate: ${plate}</div>
+        <div>Estimated Total: <strong>${fmtPrice(total)}</strong> (pay at bay)</div>
+      `;
+      showToast(`Lavage bay reserved for ${slot}`);
+    }
+
+    // Restaurant Menu Rendering & Filtering
+    function renderMenu() {
+      const categories = ['All', ...new Set(SITE_CONFIG.menu.map((m) => m.category))];
+      document.getElementById('menuCategoryTabs').innerHTML = categories
+        .map((cat) => {
+          const active = cat === state.activeCategory;
+          return `
+            <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${
+              active ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-surface2 text-slate-300 border-white/10 hover:border-white/25'
+            }">${cat}</button>`;
+        })
+        .join('');
+
+      const filtered = SITE_CONFIG.menu.filter((item) => {
+        const matchesCat = state.activeCategory === 'All' || item.category === state.activeCategory;
+        const matchesVeg = !state.vegOnly || item.veg;
+        const q = state.searchQuery.toLowerCase();
+        const matchesSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchesCat && matchesVeg && matchesSearch;
+      });
+
+      const grid = document.getElementById('menuGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">No dishes match your current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="glass-panel rounded-3xl p-6 flex flex-col justify-between hover:border-amber-400/40 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-slate-300">${item.category}</span>
+                <span class="text-[11px] font-mono text-slate-400">${item.prep}${item.veg ? ' · VEG' : ''}</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">${item.name}</h3>
+              <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="font-mono font-bold text-amber-400 text-base">${fmtPrice(item.price)}</span>
+              <button onclick="addToTray('${item.id}')" class="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-200 hover:text-slate-950 border border-amber-400/40 text-xs font-semibold transition">
+                + Add to Tray
+              </button>
+            </div>
+          </article>`
+        )
+        .join('');
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      renderMenu();
+    }
+
+    function toggleVegFilter() {
+      state.vegOnly = !state.vegOnly;
+      const btn = document.getElementById('vegToggleBtn');
+      btn.textContent = `Vegetarian Only: ${state.vegOnly ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('border-emerald-400/50', state.vegOnly);
+      btn.classList.toggle('text-emerald-300', state.vegOnly);
+      renderMenu();
+    }
+
+    // Order Tray logic
+    function addToTray(id) {
+      const item = SITE_CONFIG.menu.find((m) => m.id === id);
+      if (!item) return;
+      const existing = state.tray.find((t) => t.id === id);
+      if (existing) existing.qty += 1;
+      else state.tray.push({ ...item, qty: 1 });
+      renderTray();
+      showToast(`Added ${item.name}`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = state.tray.findIndex((t) => t.id === id);
+      if (idx === -1) return;
+      state.tray[idx].qty += delta;
+      if (state.tray[idx].qty <= 0) state.tray.splice(idx, 1);
+      renderTray();
+    }
+
+    function renderTray() {
+      const count = state.tray.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('trayCountBadge').textContent = count;
+
+      const container = document.getElementById('trayItems');
+      if (!state.tray.length) {
+        container.innerHTML = `<div class="text-sm text-slate-400 py-8 text-center">Your tray is empty. Add items from the menu.</div>`;
+        document.getElementById('traySubtotal').textContent = fmtPrice(0);
+        return;
+      }
+
+      container.innerHTML = state.tray
+        .map(
+          (i) => `
+          <div class="flex items-center justify-between rounded-2xl bg-surface2 border border-white/10 p-3.5">
+            <div>
+              <div class="text-sm font-semibold text-white">${i.name}</div>
+              <div class="text-xs font-mono text-amber-300">${fmtPrice(i.price * i.qty)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty('${i.id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 text-white text-xs">-</button>
+              <span class="font-mono text-xs w-5 text-center">${i.qty}</span>
+              <button onclick="updateQty('${i.id}', 1)" class="w-7 h-7 rounded-lg bg-white/10 text-white text-xs">+</button>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      const subtotal = state.tray.reduce((acc, i) => acc + i.price * i.qty, 0);
+      document.getElementById('traySubtotal').textContent = fmtPrice(subtotal);
+    }
+
+    function openTrayDrawer() {
+      document.getElementById('trayDrawer').classList.remove('hidden');
+    }
+    function closeTrayDrawer() {
+      document.getElementById('trayDrawer').classList.add('hidden');
+    }
+
+    function submitTrayOrder() {
+      if (!state.tray.length) {
+        showToast('Add at least one dish first');
+        return;
+      }
+      const mode = document.getElementById('pickupTime').value;
+      const code = `ORD-${Math.floor(100 + Math.random() * 900)}`;
+      document.getElementById('trayConfirmation').classList.remove('hidden');
+      document.getElementById('trayConfirmation').textContent = `Pre-order ${code} sent for ${mode}.`;
+      state.tray = [];
+      renderTray();
+      showToast(`Pre-order ${code} confirmed`);
+    }
+
+    // Hours & Contact helpers
+    function renderHours() {
+      document.getElementById('hoursTable').innerHTML = SITE_CONFIG.hours
+        .map(
+          (h) => `
+          <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+            <span class="text-slate-300">${h.label}</span>
+            <span class="font-mono text-xs text-amber-300">${h.time}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    function copyAddress() {
+      const text = `${SITE_CONFIG.name} — ${SITE_CONFIG.address}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Address copied to clipboard');
+      } catch (err) {
+        showToast('Copy not supported in this frame');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      document.getElementById('inquiryStatus').classList.remove('hidden');
+      document.getElementById('inquiryStatus').textContent = 'Inquiry received. Our station manager will reply shortly.';
+      e.target.reset();
+      showToast('Inquiry submitted');
+    }
+
+    // Owner Config Modal
+    function openConfigModal() {
+      document.getElementById('cfgName').value = SITE_CONFIG.name;
+      document.getElementById('cfgCurrency').value = SITE_CONFIG.currency;
+      document.getElementById('cfgPhone').value = SITE_CONFIG.phone;
+      document.getElementById('cfgEmail').value = SITE_CONFIG.email;
+      document.getElementById('cfgAddress').value = SITE_CONFIG.address;
+      document.getElementById('configJsonPreview').textContent = JSON.stringify(SITE_CONFIG, null, 2);
+      const modal = document.getElementById('configModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById('configModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyConfigEdits() {
+      SITE_CONFIG.name = document.getElementById('cfgName').value.trim() || SITE_CONFIG.name;
+      SITE_CONFIG.currency = document.getElementById('cfgCurrency').value.trim() || SITE_CONFIG.currency;
+      SITE_CONFIG.phone = document.getElementById('cfgPhone').value.trim() || SITE_CONFIG.phone;
+      SITE_CONFIG.email = document.getElementById('cfgEmail').value.trim() || SITE_CONFIG.email;
+      SITE_CONFIG.address = document.getElementById('cfgAddress').value.trim() || SITE_CONFIG.address;
+
+      renderBindings();
+      renderFuelTicker();
+      renderLavageEstimator();
+      renderMenu();
+      renderTray();
+      document.getElementById('configJsonPreview').textContent = JSON.stringify(SITE_CONFIG, null, 2);
+      showToast('Live preview updated');
+    }
+
+    function copyConfigJson() {
+      const ta = document.createElement('textarea');
+      ta.value = `const SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 2)};`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('SITE_CONFIG copied');
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Scroll reveal observer
+    function initReveals() {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+
+    // Init
+    document.getElementById('menuSearch').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    renderBindings();
+    renderFuelTicker();
+    renderLavageEstimator();
+    renderMenu();
+    renderTray();
+    renderHours();
+    initReveals();
+  </script>
+</body>
+</html>
