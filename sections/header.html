@@ -1,0 +1,47 @@
+<div class="tricolor-bar sticky top-0 z-50"></div>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden">
+  <div class="glass-panel border-blue-700/30 text-slate-900 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+    <span id="toastText">Action completed</span>
+  </div>
+</div>
+
+<header class="sticky top-1 z-40 glass-panel border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-3 group shrink-0">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-blue-700 flex items-center justify-center text-white shadow-md">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 22h12" /><path d="M4 9h10v13H4z" /><path d="M14 13h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3" /><path d="M7 13h4" />
+        </svg>
+      </div>
+      <div>
+        <div class="font-display font-bold text-lg tracking-tight leading-none text-slate-900" data-bind="name">Atlas Station</div>
+        <div class="text-[11px] text-slate-500 font-mono mt-0.5" data-i18n="tagline">Fuel · Lavage · Kitchen</div>
+      </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+      <a href="#services" class="hover:text-red-600 transition-colors" data-i18n="navServices">Services</a>
+      <a href="#lavage" class="hover:text-red-600 transition-colors" data-i18n="navLavage">Lavage</a>
+      <a href="#restaurant" class="hover:text-red-600 transition-colors" data-i18n="navMenu">Restaurant Menu</a>
+      <a href="#contact" class="hover:text-red-600 transition-colors" data-i18n="navContact">Info &amp; Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="flex items-center rounded-xl border border-slate-200 bg-white p-0.5 shadow-sm" role="group" aria-label="Language selector">
+        <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition">EN</button>
+        <button type="button" data-lang-btn="fr" onclick="setLanguage('fr')" class="lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition">FR</button>
+        <button type="button" data-lang-btn="zh" onclick="setLanguage('zh')" class="lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition">中文</button>
+        <button type="button" data-lang-btn="ar" onclick="setLanguage('ar')" class="lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition">العربية</button>
+      </div>
+
+      <button onclick="openTrayDrawer()" class="relative px-3.5 py-2 rounded-xl text-xs font-semibold border border-blue-700/25 bg-blue-50 hover:bg-blue-100 text-blue-900 transition flex items-center gap-1.5">
+        <span data-i18n="trayBtn">Tray</span>
+        <span id="trayCountBadge" class="px-1.5 py-0.5 rounded-md bg-red-600 text-white font-mono font-bold text-[11px]">0</span>
+      </button>
+
+      <a href="#lavage" class="hidden sm:inline-flex px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20 transition" data-i18n="reserveBtn">Reserve Lavage</a>
+    </div>
+  </div>
+</header>

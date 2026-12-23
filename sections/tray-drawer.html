@@ -1,0 +1,27 @@
+<div id="trayDrawer" class="fixed inset-0 z-50 hidden">
+  <div onclick="closeTrayDrawer()" class="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white border-l border-slate-200 p-6 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div>
+          <h3 class="font-display text-xl font-bold text-slate-900" data-i18n="trayTitle"></h3>
+          <p class="text-xs text-slate-500" data-i18n="traySub"></p>
+        </div>
+        <button onclick="closeTrayDrawer()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">✕</button>
+      </div>
+      <div id="trayItems" class="mt-5 space-y-3 max-h-[52vh] overflow-y-auto pr-1"></div>
+    </div>
+
+    <div class="border-t border-slate-200 pt-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-slate-500" data-i18n="subtotalLabel"></span>
+        <span id="traySubtotal" class="font-display text-2xl font-bold text-red-600">0 MAD</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <select id="pickupTime" class="rounded-xl bg-slate-50 border border-slate-300 px-3 py-2.5 text-xs text-slate-900"></select>
+        <button onclick="submitTrayOrder()" class="rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2.5 transition" data-i18n="placeOrderBtn"></button>
+      </div>
+      <div id="trayConfirmation" class="hidden text-xs font-mono text-blue-800"></div>
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,64 @@
+<section id="contact" class="py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="reveal glass-panel rounded-3xl p-7 space-y-4">
+          <div class="text-xs font-mono uppercase tracking-widest text-blue-700 font-semibold" data-i18n="aboutLabel"></div>
+          <h2 class="font-display text-3xl font-bold text-slate-900" data-i18n="aboutTitle"></h2>
+          <p class="text-slate-600 text-sm leading-relaxed" data-i18n="aboutStory"></p>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono text-slate-400" data-i18n="addressLabel"></div>
+              <div class="text-sm font-semibold text-slate-900" data-bind="address"></div>
+              <div class="text-xs font-mono text-blue-700 mt-0.5" data-bind="coords"></div>
+            </div>
+            <button onclick="copyAddress()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white shrink-0 transition" data-i18n="copyAddress"></button>
+          </div>
+
+          <div class="pt-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2" data-i18n="hoursTitle"></div>
+            <div id="hoursTable" class="space-y-1.5 text-sm"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a id="phoneLink" href="tel:+212537000000" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-xs font-semibold text-white transition" data-i18n="callStation"></a>
+            <a id="whatsappLink" href="https://wa.me/212537000000" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white transition" data-i18n="whatsappBtn"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <form onsubmit="submitInquiry(event)" class="reveal glass-panel rounded-3xl p-7 space-y-4">
+          <div class="text-xs font-mono uppercase tracking-widest text-red-600 font-semibold" data-i18n="inquiryLabel"></div>
+          <h3 class="font-display text-2xl font-bold text-slate-900" data-i18n="inquiryTitle"></h3>
+          <p class="text-slate-600 text-sm" data-i18n="inquirySub"></p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-slate-500 mb-1.5" data-i18n="nameLabel"></label>
+              <input required type="text" placeholder="Youssef Benali" class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-blue-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-500 mb-1.5" data-i18n="phoneEmailLabel"></label>
+              <input required type="text" placeholder="+212 6 00 00 00 00" class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-blue-700" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-500 mb-1.5" data-i18n="topicLabel"></label>
+            <select id="inquiryTopic" class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-blue-700"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-500 mb-1.5" data-i18n="messageLabel"></label>
+            <textarea id="inquiryMessage" required rows="4" class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-blue-700"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-lg shadow-red-600/20 transition" data-i18n="sendInquiryBtn"></button>
+          <div id="inquiryStatus" class="hidden text-xs font-mono text-blue-800 pt-1"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

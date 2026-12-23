@@ -1,0 +1,57 @@
+:root {
+  --bg: #f8fafc;
+  --panel: rgba(255, 255, 255, 0.92);
+  --red: #dc2626;
+  --blue: #1d4ed8;
+  --border: rgba(15, 23, 42, 0.1);
+}
+
+body {
+  background-color: var(--bg);
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+.tricolor-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #dc2626 0% 33.33%, #ffffff 33.33% 66.66%, #1d4ed8 66.66% 100%);
+}
+
+.hero-rwb {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(220, 38, 38, 0.12), transparent 44%),
+    radial-gradient(circle at 12% 82%, rgba(29, 78, 216, 0.12), transparent 44%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+.glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #e2e8f0; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
+
+@keyframes tickerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.live-dot { animation: tickerPulse 2s ease-in-out infinite; }

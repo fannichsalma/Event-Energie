@@ -1,0 +1,165 @@
+const state = {
+  lang: localStorage.getItem('atlas_lang') || 'en',
+  vehicleId: SITE_CONFIG.lavage.vehicles[0].id,
+  packageId: SITE_CONFIG.lavage.packages[0].id,
+  activeCategory: 'All',
+  searchQuery: '',
+  vegOnly: false,
+  tray: []
+};
+
+function t(key) {
+  const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+  return dict[key] !== undefined ? dict[key] : (TRANSLATIONS.en[key] ?? key);
+}
+
+function fmtPrice(amount) {
+  return `${Number(amount).toFixed(amount % 1 === 0 ? 0 : 2)} ${SITE_CONFIG.currency}`;
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  document.getElementById('toastText').textContent = message;
+  toast.classList.remove('hidden');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+}
+
+function setLanguage(lang) {
+  if (!TRANSLATIONS[lang]) return;
+  state.lang = lang;
+  localStorage.setItem('atlas_lang', lang);
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-lang-btn') === lang;
+    btn.className = active
+      ? 'lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition bg-blue-700 text-white'
+      : 'lang-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold transition text-slate-600 hover:bg-slate-100';
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (key === 'heroTitle') el.innerHTML = t(key);
+    else el.textContent = t(key);
+  });
+
+  const plate = document.getElementById('lavagePlate');
+  const search = document.getElementById('menuSearch');
+  const msg = document.getElementById('inquiryMessage');
+  if (plate) plate.placeholder = t('platePlaceholder');
+  if (search) search.placeholder = t('searchPlaceholder');
+  if (msg) msg.placeholder = t('messagePlaceholder');
+
+  const vegBtn = document.getElementById('vegToggleBtn');
+  if (vegBtn) vegBtn.textContent = state.vegOnly ? t('vegOn') : t('vegOff');
+
+  const topicSel = document.getElementById('inquiryTopic');
+  if (topicSel) topicSel.innerHTML = t('topics').map((op) => `<option>${op}</option>`).join('');
+
+  const pickupSel = document.getElementById('pickupTime');
+  if (pickupSel) pickupSel.innerHTML = t('pickupModes').map((op) => `<option>${op}</option>`).join('');
+
+  renderBindings();
+  renderFuelTicker();
+  renderLavageEstimator();
+  renderMenu();
+  renderTray();
+  renderHours();
+}
+
+function renderBindings() {
+  document.querySelectorAll('[data-bind]').forEach((el) => {
+    const key = el.getAttribute('data-bind');
+    if (SITE_CONFIG[key] !== undefined) el.textContent = SITE_CONFIG[key];
+  });
+  document.title = `${SITE_CONFIG.name} — ${t('tagline')}`;
+  const cur = document.getElementById('currencyLabel');
+  const phone = document.getElementById('phoneLink');
+  const wa = document.getElementById('whatsappLink');
+  const mail = document.getElementById('emailFooterLink');
+  if (cur) cur.textContent = SITE_CONFIG.currency;
+  if (phone) phone.href = `tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`;
+  if (wa) wa.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+  if (mail) {
+    mail.href = `mailto:${SITE_CONFIG.email}`;
+    mail.textContent = SITE_CONFIG.email;
+  }
+}
+
+function renderFuelTicker() {
+  const container = document.getElementById('fuelTickerList');
+  if (!container) return;
+  container.innerHTML = SITE_CONFIG.fuels
+    .map((f) => {
+      const badge = f.badgeKey ? t(f.badgeKey) : f.badge;
+      return `
+        <div class="flex items-center justify-between rounded-2xl bg-white border border-slate-200 px-4 py-3.5">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 font-mono text-[11px] text-slate-700">${badge}</span>
+            <span class="font-semibold text-slate-900 text-sm">${t(f.nameKey)}</span>
+          </div>
+          <div class="font-mono font-bold text-base ${f.accent}">
+            ${f.price.toFixed(2)} <span class="text-xs text-slate-500 font-normal">${SITE_CONFIG.currency}${f.unit}</span>
+          </div>
+        </div>`;
+    })
+    .join('');
+}
+
+function renderLavageEstimator() {
+  const vContainer = document.getElementById('vehicleOptions');
+  const pContainer = document.getElementById('packageOptions');
+  if (!vContainer || !pContainer) return;
+
+  vContainer.innerHTML = SITE_CONFIG.lavage.vehicles
+    .map((v) => {
+      const active = v.id === state.vehicleId;
+      return `
+        <button type="button" onclick="selectVehicle('${v.id}')" class="text-start p-3.5 rounded-2xl border transition ${
+          active ? 'border-blue-700 bg-blue-50 text-slate-900' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+        }">
+          <div class="font-semibold text-sm">${t(v.labelKey)}</div>
+          <div class="font-mono text-[11px] text-slate-500 mt-0.5">${Math.round(v.mult * 100)}% ${t('rateSuffix')}</div>
+        </button>`;
+    })
+    .join('');
+
+  pContainer.innerHTML = SITE_CONFIG.lavage.packages
+    .map((p) => {
+      const active = p.id === state.packageId;
+      return `
+        <button type="button" onclick="selectPackage('${p.id}')" class="text-start p-3.5 rounded-2xl border transition ${
+          active ? 'border-red-600 bg-red-50 text-slate-900' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+        }">
+          <div class="font-semibold text-sm">${t(p.labelKey)}</div>
+          <div class="text-[11px] text-slate-500 mt-1 line-clamp-2">${t(p.descKey)}</div>
+        </button>`;
+    })
+    .join('');
+
+  const slotSelect = document.getElementById('lavageSlot');
+  if (slotSelect && !slotSelect.options.length) {
+    slotSelect.innerHTML = SITE_CONFIG.lavage.slots.map((s) => `<option value="${s}">${s}</option>`).join('');
+    slotSelect.addEventListener('change', updateLavageSummary);
+  }
+  updateLavageSummary();
+}
+
+function selectVehicle(id) { state.vehicleId = id; renderLavageEstimator(); }
+function selectPackage(id) { state.packageId = id; renderLavageEstimator(); }
+
+function updateLavageSummary() {
+  const vehicle = SITE_CONFIG.lavage.vehicles.find((v) => v.id === state.vehicleId) || SITE_CONFIG.lavage.vehicles[0];
+  const pkg = SITE_CONFIG.lavage.packages.find((p) => p.id === state.packageId) || SITE_CONFIG.lavage.packages[0];
+  const slotSelect = document.getElementById('lavageSlot');
+  const slot = (slotSelect && slotSelect.value) || SITE_CONFIG.lavage.slots[0];
+  const total = Math.round(pkg.basePrice * vehicle.mult);
+
+  document.getElementById('summaryVehicle').textContent = t(vehicle.labelKey);
+  document.getElementById('summaryPackage').textContent = t(pkg.labelKey);
+  document.getElementById('summarySlot').textContent = slot;
+  document
